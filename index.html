@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Erd-Simulator</title>
@@ -96,7 +98,32 @@ header{padding-bottom:0}
 .stn.on .n{background:#fff;color:var(--blue)}
 .lgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;align-items:start}
 @media (max-width:1000px){.lgrid{grid-template-columns:1fr}}
-.lgrid h2{font-size:22px}
+.lgrid h2,.lwrap h2{font-size:22px}
+.legal{text-align:center;padding:18px 10px 26px;color:var(--muted);font-size:15px}
+.legal button{background:none;border:none;color:var(--muted);text-decoration:underline;font:inherit;cursor:pointer;padding:4px 6px}
+#bigBody mark{background:#fff3b0;padding:0 4px;border-radius:4px}
+#bigBody.small p{font-size:20px;line-height:1.5}
+#bigBody.small h2{font-size:28px}
+.lbtns{gap:8px}
+.bigbox{position:relative;background:#fff;border-radius:22px;max-width:1100px;width:100%;max-height:92vh;overflow:auto;padding:26px 34px 30px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.bigx{position:sticky;top:0;float:right;width:52px;height:52px;border-radius:50%;border:none;background:#e9edf7;color:#1f2a5c;font-size:28px;font-weight:700;cursor:pointer;margin:-10px -16px 0 10px;z-index:2}
+.bigbtns{margin-bottom:10px}
+#bigSay{font-size:21px;padding:9px 18px}
+.lbtns .say{font-size:16px;padding:7px 14px}
+#bigBody h2{font-size:34px;color:var(--blue);margin:0 0 16px}
+#bigBody p{font-size:29px;line-height:1.55;margin:0 0 18px}
+#bigBody .try,#bigBody .fact{font-size:27px;line-height:1.5;margin:14px 0;padding:14px 18px;border-radius:14px}
+.lwrap{display:grid;gap:12px}
+.lrow{display:flex;gap:14px;align-items:flex-start}
+.lrow canvas{flex:0 1 auto;min-width:0;width:min(100%,calc((100vh - 200px)*1.75));height:auto}
+.lside{flex:1 0 260px;max-width:320px;flex-direction:row;flex-wrap:wrap;align-content:flex-start;margin-top:0;gap:7px}
+.lside .vlab{flex-basis:100%}
+.lside .chip{font-size:15px;padding:6px 11px}
+.lside .lsl{flex:1 1 100%}
+.lwide #lText,.lwide #uText{columns:2 380px;column-gap:28px}
+.lwide #lText p,.lwide #uText p{break-inside:avoid}
+@media (max-width:900px),(orientation:portrait){.lrow{flex-direction:column}.lrow canvas{width:100%}.lside{max-width:none;width:100%;align-items:center}.lside .vlab{flex-basis:auto}}
+
 .lctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 .lctrl .chip{font-size:16px;padding:7px 13px}
 .vlab{font-weight:700;color:var(--muted);margin-right:2px}
@@ -106,6 +133,7 @@ header{padding-bottom:0}
 .lsl input{width:100%;height:40px;accent-color:var(--blue)}
 .ltext p{font-size:18px;line-height:1.5;margin:0 0 10px}
 .lbtns{display:flex;justify-content:flex-end;margin-bottom:4px}
+.try:empty{display:none}
 .try{background:#e6edfc;border-radius:12px;padding:10px 12px;font-size:17px;margin:10px 0}
 .fact{background:#fff8e1;border-radius:12px;padding:10px 12px;font-size:17px;margin:10px 0}
 .src{font-size:14px;color:#555;margin:6px 2px 10px}.src:empty{display:none}
@@ -124,6 +152,8 @@ details li{font-size:15px;margin-bottom:4px}
 </style>
 </head>
 <body>
+<div id="bigR" class="ex" hidden><div class="bigbox"><button class="bigx" id="bigX" aria-label="Schließen">✕</button><div class="bigbtns"><button class="say" id="bigSay">🔊 Vorlesen</button></div><div id="bigBody"></div></div></div>
+
 <header><div class="head-in">
   <div style="font-size:36px">🌍</div>
   <div class="grow"><h1>Erd-Simulator</h1><div class="sub">Was passiert, wenn wir die Erde verändern?</div></div>
@@ -202,14 +232,14 @@ details li{font-size:15px;margin-bottom:4px}
 </main>
 <div id="tabUni" class="tabpane learn" hidden>
   <div class="stations" id="uStations"></div>
-  <div class="lgrid">
+  <div class="lwrap">
     <section class="card">
       <h2 id="uTitle"></h2>
-      <canvas id="ucv" width="980" height="560" aria-label="Modell zum Universum"></canvas>
-      <div class="lctrl" id="uCtrl"></div>
+      <div class="lrow"><canvas id="ucv" width="980" height="560" aria-label="Modell zum Universum"></canvas>
+      <div class="lctrl lside" id="uCtrl"></div></div>
     </section>
-    <section class="card ltext">
-      <div class="lbtns"><button class="say" id="uSay">🔊 Vorlesen</button></div>
+    <section class="card ltext lwide">
+      <div class="lbtns"><button class="say big" id="uBig">🔍 Groß lesen</button><button class="say" id="uSay">🔊 Vorlesen</button></div>
       <div id="uText"></div>
       <div class="try" id="uTry"></div>
       <div class="fact" id="uFact"></div>
@@ -220,14 +250,14 @@ details li{font-size:15px;margin-bottom:4px}
 </div>
 <div id="tabLearn" class="tabpane learn" hidden>
   <div class="stations" id="stations"></div>
-  <div class="lgrid">
+  <div class="lwrap">
     <section class="card">
       <h2 id="lTitle"></h2>
-      <canvas id="lcv" width="980" height="560" aria-label="Modell von Sonne, Erde und Mond"></canvas>
-      <div class="lctrl" id="lCtrl"></div>
+      <div class="lrow"><canvas id="lcv" width="980" height="560" aria-label="Modell von Sonne, Erde und Mond"></canvas>
+      <div class="lctrl lside" id="lCtrl"></div></div>
     </section>
-    <section class="card ltext">
-      <div class="lbtns"><button class="say" id="lSay">🔊 Vorlesen</button></div>
+    <section class="card ltext lwide">
+      <div class="lbtns"><button class="say big" id="lBig">🔍 Groß lesen</button><button class="say" id="lSay">🔊 Vorlesen</button></div>
       <div id="lText"></div>
       <div class="try" id="lTry"></div>
       <div class="fact" id="lFact"></div>
@@ -1104,13 +1134,12 @@ ST.push({icon:'📅',short:'Ein Jahr',title:'Warum hat ein Jahr 365 Tage?',views
 const LEIFI='https://www.leifiphysik.de/astronomie/astronomie-einfuehrung/grundwissen/jahreszeiten';
 ST.push({icon:'🍂',short:'Jahreszeiten',title:'Warum gibt es Jahreszeiten?',
  src:'Quelle (für Kinder vereinfacht): <a href="'+LEIFI+'" target="_blank" rel="noopener">LEIFIphysik: Jahreszeiten</a>',
- text:['Die <b>Erdachse ist schräg</b>, und sie zeigt immer in dieselbe Richtung. Darum ist im Lauf des Jahres mal unsere Hälfte der Erde zur Sonne geneigt und mal von ihr weg.',
-  '<b>Sonnenhöhe:</b> Im Sommer steht die Sonne mittags <b>hoch</b>. Ihr Licht trifft steil auf und wärmt eine <b>kleine Fläche</b> stark. Im Winter steht sie <b>flach</b>. Das gleiche Licht verteilt sich auf eine <b>große Fläche</b> und wärmt weniger.',
-  '<b>Tageslänge:</b> Im Sommer läuft die Sonne einen großen Bogen über den Himmel, die Tage sind <b>lang</b>. Im Winter ist der Bogen klein, die Tage sind <b>kurz</b>.',
-  '☀️ Hohe Sonne + lange Tage = <b>warm</b>.<br>❄️ Flache Sonne + kurze Tage = <b>kalt</b>.',
-  '<b>Die vier Jahreszeiten:</b><br>🌷 Frühling: Tag und Nacht sind am Anfang gleich lang. Dann werden die Tage länger.<br>☀️ Sommer: Am Anfang ist der längste Tag des Jahres.<br>🍂 Herbst: Tag und Nacht sind am Anfang gleich lang. Dann werden die Tage kürzer.<br>❄️ Winter: Am Anfang ist der kürzeste Tag des Jahres.'],
- tryit:'Schau dir die drei Bilder nacheinander an. Klicke jedes Mal auf Sommer und dann auf Winter. Was ist anders? Wechsle danach zu Australien und zu Kenia am Äquator.',
- fact:'Falsch gedacht: Im Sommer ist die Erde <b>nicht</b> näher an der Sonne! Im Winter ist sie ihr sogar ein kleines bisschen näher. Und wenn bei uns Winter ist, ist in Australien Sommer. Das kann man mit dem Abstand gar nicht erklären. Und in Kenia, direkt am Äquator, steht die Sonne das ganze Jahr hoch. Dort gibt es keinen richtigen Sommer und Winter, es ist immer warm.',
+ text:['Die Erdachse ist schräg und zeigt immer in dieselbe Richtung. Darum ist unsere Hälfte der Erde im Sommer zur Sonne geneigt und im Winter von ihr weg.',
+  'Im Sommer steht die Sonne mittags hoch. Ihr Licht fällt auf eine kleine Fläche und wärmt stark. Im Winter steht die Sonne flach. Das Licht verteilt sich auf eine große Fläche und wärmt weniger.',
+  'Im Sommer sind die Tage lang, im Winter sind sie kurz. Frühling und Herbst liegen dazwischen.',
+  'Hohe Sonne + lange Tage = warm.<br>Flache Sonne + kurze Tage = kalt.'],
+ tryit:'',
+ fact:'Im Sommer ist die Erde nicht näher an der Sonne. Im Winter ist sie ihr sogar ein kleines bisschen näher. In Australien ist Sommer, wenn bei uns Winter ist. Und in Kenia am Äquator ist es das ganze Jahr warm.',
  quiz:{q:'Warum ist es bei uns im Sommer warm?',o:['Die Erde ist dann näher an der Sonne.','Die Sonne steht hoch und die Tage sind lang.','Die Sonne brennt im Sommer stärker.'],ok:1,why:'Richtig! Wegen der schrägen Erdachse steht die Sonne im Sommer hoch und die Tage sind lang. Darum wird es warm.'},
  init(){st={d:171,play:false,loc:0,pic:0};
    const lab0=document.createElement('span');lab0.className='vlab';lab0.textContent='Bild:';ctrl.appendChild(lab0);
@@ -1123,11 +1152,11 @@ ST.push({icon:'🍂',short:'Jahreszeiten',title:'Warum gibt es Jahreszeiten?',
    const pb=mkBtn('▶️ Jahr abspielen',()=>{st.play=!st.play;pb.textContent=st.play?'⏸️ Anhalten':'▶️ Jahr abspielen';});st.pb=pb;
    const br=document.createElement('div');br.style.flexBasis='100%';br.style.height='0';ctrl.appendChild(br);
    const lab=document.createElement('span');lab.className='vlab';lab.textContent='Wo bist du?';ctrl.appendChild(lab);
-   const L=[['📍 Deutschland',0],['📍 Kenia (Äquator)',2],['📍 Australien',1]];
+   const L=[['Deutschland',0],['Kenia (Äquator)',2],['Australien',1]];
    const ls=L.map(([l,v])=>mkBtn(l,()=>{st.loc=v;ls.forEach((b,i)=>b.classList.toggle('on',L[i][1]===v));},'view'));ls[0].classList.add('on');},
  seas(d,loc){if(loc===2)return 4;const au=loc===1;const n=(d>=79&&d<171)?0:(d>=171&&d<265)?1:(d>=265&&d<354)?2:3;return au?(n+2)%4:n;},
  step(dt){if(st.play){st.d=(st.d+dt*20)%365;refs.d.value=st.d;}
-   const SN=['Frühling 🌷','Sommer ☀️','Herbst 🍂','Winter ❄️','immer warm 🌴'];
+   const SN=['Frühling','Sommer','Herbst','Winter','immer warm'];
    setLab('d','Jahreszeit '+['bei uns','in Australien','in Kenia'][st.loc]+': '+SN[this.seas(st.d,st.loc)]);
    st.bs.forEach((b,i)=>b.classList.toggle('on',Math.abs(st.P[i][1]-st.d)<1));},
  draw(){bg();const d=st.d,loc=st.loc,au=loc===1,eq=loc===2,lat=[51,-34,0][loc]*Math.PI/180;
@@ -1452,7 +1481,7 @@ const allowed=()=>ST.map((_,k)=>k).filter(k=>vis('learn',k));const prevA=()=>all
 function go(i){stopSpeech();cur=Math.max(0,Math.min(ST.length-1,i));const s=ST[cur];ctrl.innerHTML='';refs={};if(s.views)viewChips();s.init();
   $('lTitle').textContent=`Station ${cur+1}: ${s.title}`;
   $('lText').innerHTML=s.text.map(p=>`<p>${p}</p>`).join('');
-  $('lTry').innerHTML='<b>👉 Probier aus:</b> '+s.tryit;
+  $('lTry').innerHTML=s.tryit?'<b>👉 Probier aus:</b> '+s.tryit:'';
   $('lFact').innerHTML='<b>💡 Wusstest du?</b> '+s.fact;$('lSrc').innerHTML=s.src||'';
   const q=s.quiz;$('lQuiz').innerHTML=`<b>❓ Prüfe dich:</b> ${q.q}<div class="qo">${q.o.map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div><div class="qf" id="qf"></div>`;
   $('lQuiz').querySelectorAll('.qo button').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;
@@ -1574,15 +1603,99 @@ function drawEarth(){bg();const cx=490,cy=300,R=150;
   if(realT>=1)txt('In 1 Sekunde: 7,5-mal um die Erde! 🤯',cx,cy+8,24,'#ffd966');
   else txt('Erde',cx,cy+8,24,'#fff');}
 
+// ---------- Station 2: Leben eines Sterns ----------
+const NEB=Array.from({length:46},(_,i)=>{const a=i*2.399,r=60+((i*53)%170);return [Math.cos(a)*r*1.5,Math.sin(a)*r*0.8,28+(i*17)%40,['155,110,230','90,140,240','230,110,170','120,200,230'][i%4]];});
+const DUST=Array.from({length:120},(_,i)=>{const a=i*1.7,r=30+((i*97)%260);return [Math.cos(a)*r*1.4,Math.sin(a)*r*0.75];});
+const SG={sonne:[[0,15,'🌫️ Nebel','Eine riesige, kalte Wolke aus Gas und Staub.'],[15,30,'✨ Ein Stern entsteht','Die Wolke zieht sich zusammen und wird immer heißer.'],[30,65,'☀️ Der Stern leuchtet','So ist unsere Sonne heute. Sie verbraucht ihren Wasserstoff.'],[65,82,'🔴 Roter Riese','Der Wasserstoff ist aufgebraucht. Der Stern bläht sich riesig auf.'],[82,100,'⚪ Weißer Zwerg','Die äußere Hülle fliegt weg. Übrig bleibt ein kleiner, heißer Stern.']],
+ riese:[[0,15,'🌫️ Nebel','Eine riesige, kalte Wolke aus Gas und Staub.'],[15,30,'✨ Ein Stern entsteht','Die Wolke zieht sich zusammen und wird immer heißer.'],[30,52,'🔵 Ein Riesenstern leuchtet','Er ist mehr als 8-mal so schwer wie unsere Sonne und leuchtet hell und blau.'],[52,70,'🔴 Roter Überriese','Der Wasserstoff ist aufgebraucht. Der Stern bläht sich gewaltig auf.'],[70,82,'💥 Supernova','Der Stern explodiert in einer gewaltigen Explosion!'],[82,100,'Neutronenstern oder Schwarzes Loch','Übrig bleibt ein Neutronenstern (Pulsar) oder ein Schwarzes Loch.']]};
+const sm=(a,b,x)=>{const u=Math.max(0,Math.min(1,(x-a)/(b-a)));return u*u*(3-2*u);};
+ST.push({icon:'⭐',short:'Leben eines Sterns',title:'Wie wird ein Stern geboren, und wie endet er?',
+ text:['Sterne sind riesige Kugeln aus glühendem Gas. Auch unsere <b>Sonne</b> ist ein Stern. Es gibt sie schon seit etwa <b>5 Milliarden Jahren</b>.',
+  '🌫️ <b>Die Geburt:</b> Sterne entstehen in riesigen, kalten Wolken aus Gas und Staub. Diese Wolken nennt man <b>Nebel</b>. Sie sind Überreste von riesigen Sternen, die explodiert sind. Ein Teil der Wolke zieht sich zusammen, wird immer heißer und beginnt zu leuchten. Ein Stern ist geboren!',
+  '☀️ <b>Das Ende eines Sterns wie unserer Sonne:</b> Ein Stern leuchtet, solange er <b>Wasserstoff</b> hat. Ist der Wasserstoff aufgebraucht, dehnt sich der Stern aus und wird ein <b>Roter Riese</b>. Danach bleibt ein kleiner, heißer <b>Weißer Zwerg</b> übrig.',
+  '💥 <b>Das Ende eines Riesensterns:</b> Sterne, die mehr als <b>8-mal so schwer</b> sind wie unsere Sonne, dehnen sich zu einem <b>Roten Überriesen</b> aus. Dann explodieren sie in einer gewaltigen <b>Supernova</b>. Übrig bleibt ein <b>Neutronenstern</b> oder ein <b>Schwarzes Loch</b>. Ein Neutronenstern, der sich schnell dreht und Strahlen aussendet, heißt <b>Pulsar</b>.'],
+ tryit:'Schiebe den Zeitstrahl langsam von links nach rechts oder drücke auf „Abspielen“. Wechsle dann zum Riesenstern. Wie endet ein Stern wie unsere Sonne, und wie endet ein Riesenstern?',
+ fact:'Der Stoff, aus dem die Erde und sogar du gemacht bist, ist vor langer Zeit in Sternen entstanden. Eine Supernova verteilt ihn im Weltall. Daraus werden neue Nebel, neue Sterne und Planeten. Wir sind also aus <b>Sternenstaub</b>!',
+ quiz:{q:'Was wird aus unserer Sonne, wenn ihr Wasserstoff aufgebraucht ist?',o:['Sie explodiert in einer Supernova.','Sie wird ein Roter Riese und dann ein Weißer Zwerg.','Sie wird ein Schwarzes Loch.'],ok:1,why:'Richtig! Unsere Sonne ist dafür nicht schwer genug. Sie bläht sich zum Roten Riesen auf, und am Ende bleibt ein Weißer Zwerg übrig.'},
+ init(){st={typ:'sonne',t:0,play:false,drag:false};
+   const lab=document.createElement('span');lab.className='vlab';lab.textContent='Welcher Stern?';ctrl.appendChild(lab);
+   group([['☀️ Stern wie unsere Sonne','sonne'],['💥 Riesenstern (mehr als 8-mal so schwer)','riese']],()=>st.typ,v=>{st.typ=v;st.t=0;st.play=false;sync();});
+   br();
+   const w=document.createElement('label');w.className='lsl';w.innerHTML='<span>⏳ Zeitstrahl</span><input type="range" min="0" max="100" step="0.1" value="0">';ctrl.appendChild(w);
+   const inp=w.querySelector('input');inp.oninput=()=>{st.t=+inp.value;st.play=false;sync();};st.inp=inp;
+   br();
+   const pb=mkBtn('▶️ Abspielen',()=>{if(st.t>=100)st.t=0;st.play=!st.play;sync();});pb.style.cssText='background:#2e9d4f;border-color:#2e9d4f;color:#fff;font-size:18px;padding:10px 22px';st.pb=pb;
+   const pos=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height];};
+   const setT=x=>{st.t=Math.max(0,Math.min(100,(x-TL0)/(TL1-TL0)*100));st.play=false;sync();};
+   cv.onpointerdown=e=>{const [x,y]=pos(e);if(y>440){st.drag=true;cv.setPointerCapture(e.pointerId);setT(x);}};
+   cv.onpointermove=e=>{if(st.drag)setT(pos(e)[0]);};
+   cv.onpointerup=cv.onpointercancel=()=>{st.drag=false;};},
+ step(dt){if(st.play){st.t+=dt*5;if(st.t>=100){st.t=100;st.play=false;}sync();}},
+ draw(){drawStar();}
+});
+const TL0=70,TL1=910;
+function sync(){if(st.inp)st.inp.value=st.t;if(st.pb)st.pb.textContent=st.play?'⏸️ Anhalten':'▶️ Abspielen';}
+function drawStar(){bg();const t=st.t,S=SG[st.typ],big=st.typ==='riese',cx=490,cy=250;
+  const stage=S.find(s=>t>=s[0]&&t<=s[1])||S[S.length-1];
+  c.save();c.beginPath();c.rect(0,0,W,446);c.clip();
+  // Nebel (zieht sich zusammen)
+  const con=sm(12,30,t),nebA=1-sm(22,34,t);
+  if(nebA>0.01){NEB.forEach(([x,y,r,col])=>{const k=1-0.85*con,X=cx+x*k,Y=cy+y*k,R=r*(1-0.5*con);
+      const g=c.createRadialGradient(X,Y,1,X,Y,R*1.8);g.addColorStop(0,`rgba(${col},${0.32*nebA})`);g.addColorStop(1,`rgba(${col},0)`);c.fillStyle=g;c.beginPath();c.arc(X,Y,R*1.8,0,TAU);c.fill();});
+    c.fillStyle=`rgba(255,235,210,${0.5*nebA})`;DUST.forEach(([x,y])=>{const k=1-0.85*con;c.fillRect(cx+x*k,cy+y*k,2,2);});}
+  // Stern
+  const born=sm(18,32,t);
+  if(!big){
+    const giant=sm(64,76,t),shed=sm(80,86,t);
+    let R=8+45*born+120*giant;R=R*(1-shed)+11*shed;
+    const col=giant>0.5&&shed<0.5?'#ff6a3d':shed>0.5?'#e8f4ff':born<0.8?'#ff9a4a':'#ffd23f';
+    if(shed>0&&shed<1||t>90){const rr=60+110*sm(80,100,t),a=0.55*(1-sm(92,100,t))+0.12;c.strokeStyle=`rgba(120,220,230,${a})`;c.lineWidth=18;c.beginPath();c.arc(cx,cy,rr,0,TAU);c.stroke();c.strokeStyle=`rgba(240,120,180,${a*0.8})`;c.lineWidth=8;c.beginPath();c.arc(cx,cy,rr+14,0,TAU);c.stroke();}
+    if(born>0.02)glow(cx,cy,R*1.7,col);
+    if(t>=30&&t<=65){txt('📍 Hier ist unsere Sonne heute',cx,cy+R+58,18,'#ffd966');}
+  }else{
+    const sup=sm(52,64,t),boom=sm(70,74,t),after=sm(74,84,t);
+    if(t<72){const R=(8+70*born)+170*sup;const col=sup>0.5?'#ff4a2a':born<0.8?'#ff9a4a':'#9cc8ff';if(born>0.02)glow(cx,cy,R*1.6,col);}
+    if(t>=70){// Explosion und Reste
+      const fl=boom*(1-after);if(fl>0.01){glow(cx,cy,60+340*boom,`rgba(255,255,255,${fl})`);c.strokeStyle=`rgba(255,240,180,${fl})`;c.lineWidth=4;for(let k=0;k<24;k++){const a=k/24*TAU,r1=40+120*boom,r2=r1+90*boom;c.beginPath();c.moveTo(cx+r1*Math.cos(a),cy+r1*Math.sin(a));c.lineTo(cx+r2*Math.cos(a),cy+r2*Math.sin(a));c.stroke();}}
+      const rr=80+300*sm(72,100,t),fa=0.4*after;
+      NEB.forEach(([x,y,r,col],i)=>{const a=i*2.399,X=cx+Math.cos(a)*rr*(0.7+0.3*((i*7)%10)/10),Y=cy+Math.sin(a)*rr*0.55;const g=c.createRadialGradient(X,Y,1,X,Y,r*1.6);g.addColorStop(0,`rgba(${col},${fa})`);g.addColorStop(1,`rgba(${col},0)`);c.fillStyle=g;c.beginPath();c.arc(X,Y,r*1.6,0,TAU);c.fill();});
+      const e=sm(80,90,t);
+      if(e>0){c.globalAlpha=e;
+        // Neutronenstern / Pulsar
+        const nx=340,ny=cy,ang=performance.now()/350;
+        c.save();c.translate(nx,ny);c.rotate(ang);[0,Math.PI].forEach(o=>{const g=c.createLinearGradient(0,0,Math.cos(o)*150,Math.sin(o)*150);g.addColorStop(0,'rgba(160,220,255,.9)');g.addColorStop(1,'rgba(160,220,255,0)');c.fillStyle=g;c.beginPath();c.moveTo(0,0);c.lineTo(Math.cos(o-0.12)*150,Math.sin(o-0.12)*150);c.lineTo(Math.cos(o+0.12)*150,Math.sin(o+0.12)*150);c.fill();});c.restore();
+        glow(nx,ny,26,'#bfe4ff');c.fillStyle='#eaf6ff';c.beginPath();c.arc(nx,ny,9,0,TAU);c.fill();
+        txt('Neutronenstern',nx,ny+105,20,'#bfe4ff');txt('dreht er sich schnell: Pulsar',nx,ny+131,16,'#cfe0ff');
+        txt('oder',cx,ny+8,22,'#ffd966');
+        // Schwarzes Loch
+        const bx=640;c.save();c.translate(bx,ny);c.scale(1,0.38);const g=c.createRadialGradient(0,0,30,0,0,95);g.addColorStop(0,'rgba(255,170,60,0)');g.addColorStop(0.45,'rgba(255,170,60,.95)');g.addColorStop(1,'rgba(255,90,30,0)');c.fillStyle=g;c.beginPath();c.arc(0,0,95,0,TAU);c.fill();c.restore();
+        c.fillStyle='#000';c.strokeStyle='rgba(255,200,120,.8)';c.lineWidth=2;c.beginPath();c.arc(bx,ny,36,0,TAU);c.fill();c.stroke();
+        txt('Schwarzes Loch',bx,ny+105,20,'#ffcf8a');txt('bei den allerschwersten Sternen',bx,ny+131,16,'#cfe0ff');
+        c.globalAlpha=1;}
+    }
+  }
+  c.restore();
+  // Überschrift
+  c.font=FONT(Math.round(19*1.15));const hw=Math.max(380,c.measureText(stage[3]).width+50);c.fillStyle='rgba(11,16,48,.82)';c.beginPath();c.roundRect(cx-hw/2,8,hw,88,16);c.fill();
+  txt(stage[2],cx,44,28,'#ffd966');txt(stage[3],cx,80,19,'#fff');
+  // Zeitstrahl
+  const ty=472;c.fillStyle='rgba(11,16,48,.92)';c.fillRect(0,446,W,H-446);c.strokeStyle='rgba(255,217,102,.35)';c.lineWidth=2;c.beginPath();c.moveTo(0,446);c.lineTo(W,446);c.stroke();
+  S.forEach(([a,b],i)=>{const x0=TL0+(TL1-TL0)*a/100,x1=TL0+(TL1-TL0)*b/100;c.fillStyle=stage===S[i]?'rgba(255,217,102,.95)':'rgba(255,255,255,.25)';c.beginPath();c.roundRect(x0+2,ty-7,x1-x0-4,14,7);c.fill();
+    const SH={sonne:['🌫️|Nebel','✨|Geburt','☀️|Stern','🔴|Roter Riese','⚪|Weißer Zwerg'],riese:['🌫️|Nebel','✨|Geburt','🔵|Riesenstern','🔴|Überriese','💥|Supernova','🕳️|Ende']}[st.typ][i].split('|');
+    txt(SH[0],(x0+x1)/2,ty+38,20,'#fff');txt(SH[1],(x0+x1)/2,ty+66,16,stage===S[i]?'#ffd966':'#cfe0ff');});
+  const kx=TL0+(TL1-TL0)*t/100;c.fillStyle='#2e9d4f';c.strokeStyle='#fff';c.lineWidth=3;c.beginPath();c.arc(kx,ty,15,0,TAU);c.fill();c.stroke();
+  if(!big){txt('vor 5 Mrd. Jahren',TL0+(TL1-TL0)*0.22,ty-16,14,'#cfe0ff');txt('heute',TL0+(TL1-TL0)*0.47,ty-16,14,'#cfe0ff');txt('in ca. 5 Mrd. Jahren',TL0+(TL1-TL0)*0.735,ty-16,14,'#cfe0ff');}
+  else txt('Riesensterne leben nur wenige Millionen Jahre.',TL1,ty-16,14,'#cfe0ff','right');}
+
 // ---------- Ablauf ----------
 let cur=0;const done=new Set();
 function renderStations(){$('uStations').innerHTML=ST.map((s,i)=>!vis('uni',i)?'':`<button class="stn ${i===cur?'on':''}" data-i="${i}"><span class="n">${done.has(i)?'✅':i+1}</span> ${s.icon} ${s.short}</button>`).join('');
   $('uStations').querySelectorAll('.stn').forEach(b=>b.onclick=()=>go(+b.dataset.i));}
 const allowed=()=>ST.map((_,k)=>k).filter(k=>vis('uni',k));const prevA=()=>allowed().filter(k=>k<cur).pop();const nextA=()=>allowed().find(k=>k>cur);
-function go(i){stopSpeech();cur=Math.max(0,Math.min(ST.length-1,i));const s=ST[cur];ctrl.innerHTML='';refs={};s.init();
+function go(i){stopSpeech();cur=Math.max(0,Math.min(ST.length-1,i));const s=ST[cur];ctrl.innerHTML='';refs={};cv.onpointerdown=cv.onpointermove=cv.onpointerup=cv.onpointercancel=null;s.init();
   $('uTitle').textContent=`Station ${cur+1}: ${s.title}`;
   $('uText').innerHTML=s.text.map(p=>`<p>${p}</p>`).join('');
-  $('uTry').innerHTML='<b>👉 Probier aus:</b> '+s.tryit;
+  $('uTry').innerHTML=s.tryit?'<b>👉 Probier aus:</b> '+s.tryit:'';
   $('uFact').innerHTML='<b>💡 Wusstest du?</b> '+s.fact;
   const q=s.quiz;$('uQuiz').innerHTML=`<b>❓ Prüfe dich:</b> ${q.q}<div class="qo">${q.o.map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div><div class="qf" id="uqf"></div>`;
   $('uQuiz').querySelectorAll('.qo button').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;
@@ -1596,6 +1709,17 @@ window.UNI_ST=ST;window.uniRefresh=()=>{const a=allowed();go(a.includes(cur)?cur
 go(allowed()[0]??0);requestAnimationFrame(loop);
 })();
 
+
+// Groß lesen
+function openBig(k){const b=$('bigBody');b.className='';
+  b.innerHTML='<h2>'+$(k+'Title').textContent+'</h2>'+$(k+'Text').innerHTML+'<div class="try">'+$(k+'Try').innerHTML+'</div><div class="fact">'+$(k+'Fact').innerHTML+'</div>';
+  stopSpeech();$('bigR').hidden=false;$('bigR').querySelector('.bigbox').scrollTop=0;}
+function openLegal(id){const b=$('bigBody');b.className='small';b.innerHTML=$(id).innerHTML;stopSpeech();$('bigR').hidden=false;$('bigR').querySelector('.bigbox').scrollTop=0;}
+function closeBig(){stopSpeech();$('bigR').hidden=true;}
+$('lBig').onclick=()=>openBig('l');$('uBig').onclick=()=>openBig('u');
+$('bigX').onclick=closeBig;$('bigR').onclick=e=>{if(e.target===$('bigR'))closeBig();};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('bigR').hidden)closeBig();});
+readBtn($('bigSay'),()=>$('bigBody').innerText);
 if(location.hash==='#universum')showTab('uni');
 </script>
 </body>
